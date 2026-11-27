@@ -1,0 +1,53 @@
+:root {
+  --bg: #0f1113;
+  --card: #171a1d;
+  --line: #262a2e;
+  --text: #f2f4f5;
+  --muted: #9aa2a8;
+  --green: #4dcc63;
+  --red: #f2524d;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.4 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+main { max-width: 640px; margin: 0 auto; padding: 16px 16px 48px; }
+h1 { font-size: 28px; margin: 8px 0; }
+h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 12px; }
+.hero { padding: 8px 0 20px; }
+.row { display: flex; gap: 8px; align-items: center; }
+.row h1 { flex: 1; }
+.total { font-size: 40px; font-weight: 600; margin: 4px 0; letter-spacing: -.02em; }
+.day { margin: 0; font-weight: 600; }
+.extra, .muted { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+.status { color: #ffb020; font-size: 13px; margin: 10px 0 0; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { display: flex; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.list li:first-child { border-top: 0; }
+.list .grow { flex: 1; min-width: 0; }
+.list .name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.list .sub { display: block; color: var(--muted); font-size: 12px; }
+.list .right { text-align: right; font-variant-numeric: tabular-nums; }
+input, select, button {
+  font: inherit; color: var(--text); background: #101315;
+  border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+}
+input[type="search"], input[type="text"] { flex: 1; min-width: 0; }
+button { background: #22272b; cursor: pointer; }
+button.primary { background: var(--green); color: #06210b; border-color: transparent; font-weight: 600; }
+button.icon { width: 40px; height: 40px; padding: 0; font-size: 20px; }
+button.link { background: none; border: 0; color: var(--muted); padding: 8px 0; text-decoration: underline; }
+button.ghost { background: none; border: 0; color: var(--muted); font-size: 13px; padding: 4px; }
+.grid { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
+.grid label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+.grid label:first-child, .grid button { grid-column: 1 / -1; }
+a { color: var(--green); }
+.up { color: var(--green); }
+.down { color: var(--red); }
+.flat { color: var(--muted); }
+.empty { color: var(--muted); font-size: 14px; }

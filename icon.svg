@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Portafoglio">
+  <rect width="512" height="512" rx="112" fill="#0f1113"/>
+  <path d="M96 352 L176 264 L248 304 L320 184 L416 232" fill="none" stroke="#4dcc63" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="416" cy="232" r="22" fill="#4dcc63"/>
+</svg>

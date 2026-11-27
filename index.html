@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portafoglio</title>
+<meta name="theme-color" content="#0f1113">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Portafoglio">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="row">
+      <h1>Portafoglio</h1>
+      <button id="refresh" class="icon" aria-label="Aggiorna quotazioni">↻</button>
+    </div>
+    <p id="total" class="total">—</p>
+    <p id="day" class="day">—</p>
+    <p id="extra" class="extra">—</p>
+    <p id="status" class="status" hidden></p>
+  </header>
+
+  <section id="setup" class="card" hidden>
+    <h2>Chiave API</h2>
+    <p class="muted">Serve una chiave gratuita di Twelve Data: registrati, copia la chiave e incollala qui. Resta solo su questo iPhone.</p>
+    <label for="key">Chiave</label>
+    <input id="key" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="xxxxxxxxxxxxxxxx">
+    <button id="saveKey" class="primary">Salva chiave</button>
+    <p class="muted"><a href="https://twelvedata.com/register" target="_blank" rel="noreferrer">Crea l'account gratuito</a></p>
+  </section>
+
+  <section class="card">
+    <h2>Cerca un titolo</h2>
+    <div class="row">
+      <input id="search" type="search" placeholder="Nome o ticker" autocapitalize="characters" autocomplete="off">
+      <button id="doSearch">Cerca</button>
+    </div>
+    <ul id="results" class="list"></ul>
+  </section>
+
+  <section class="card">
+    <h2>Watchlist</h2>
+    <ul id="watchlist" class="list"></ul>
+  </section>
+
+  <section class="card">
+    <h2>Posizioni</h2>
+    <ul id="positions" class="list"></ul>
+    <p id="positionsEmpty" class="muted">Aggiungi un'operazione per creare una posizione.</p>
+  </section>
+
+  <section class="card">
+    <h2>Nuova operazione</h2>
+    <form id="txForm" class="grid">
+      <label>Titolo<input id="txSymbol" list="symbols" required autocapitalize="characters" placeholder="AAPL"></label>
+      <label>Tipo
+        <select id="txType">
+          <option value="buy">Acquisto</option>
+          <option value="sell">Vendita</option>
+        </select>
+      </label>
+      <label>Data<input id="txDate" type="date" required></label>
+      <label>Quantità<input id="txQty" type="number" step="any" min="0" required></label>
+      <label>Prezzo unitario<input id="txPrice" type="number" step="any" min="0" required></label>
+      <label>Valuta
+        <select id="txCurrency">
+          <option value="EUR">EUR</option>
+          <option value="USD">USD</option>
+        </select>
+      </label>
+      <button class="primary" type="submit">Salva operazione</button>
+    </form>
+    <datalist id="symbols"></datalist>
+  </section>
+
+  <section class="card">
+    <h2>Operazioni</h2>
+    <ul id="transactions" class="list"></ul>
+  </section>
+
+  <footer class="muted">
+    <p>Dati locali su questo dispositivo, nessun account. Quotazioni Twelve Data, cambi Frankfurter. Prezzi indicativi e non fiscali.</p>
+    <button id="reset" class="link">Azzera tutti i dati</button>
+  </footer>
+</main>
+<script src="./app.js"></script>
+</body>
+</html>
